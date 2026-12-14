@@ -26,6 +26,34 @@ index 20861da6e36d2484eeebbec57d5b36c5c06d0d40..64b0288d4b463cc974bf5678b480737b
          }
        }
      }),
+diff --git a/dist/gatsby-node/sourceNodes.cjs b/dist/gatsby-node/sourceNodes.cjs
+index f684abf..88f7405 100644
+--- a/dist/gatsby-node/sourceNodes.cjs
++++ b/dist/gatsby-node/sourceNodes.cjs
+@@ -131,6 +131,9 @@ const sourceNodes = async (args, options) => {
+       }
+     }
+   }
++  // A full fetch already recreated every live document, so touching here only keeps
++  // nodes of deleted documents alive across builds that restore `.cache`.
++  if (!hasWebhookBody) return;
+   const nodesToTouch = args.getNodes().filter((node) => {
+     return node.internal.owner === "gatsby-source-prismic" && hasOwnProperty.hasOwnProperty(node, "prismicId") && typeof node.prismicId === "string" && !documentIDsToDelete.includes(node.prismicId);
+   });
+diff --git a/dist/gatsby-node/sourceNodes.js b/dist/gatsby-node/sourceNodes.js
+index f7bf91f..cc11948 100644
+--- a/dist/gatsby-node/sourceNodes.js
++++ b/dist/gatsby-node/sourceNodes.js
+@@ -107,6 +107,9 @@ const sourceNodes = async (args, options) => {
+       }
+     }
+   }
++  // A full fetch already recreated every live document, so touching here only keeps
++  // nodes of deleted documents alive across builds that restore `.cache`.
++  if (!hasWebhookBody) return;
+   const nodesToTouch = args.getNodes().filter((node) => {
+     return node.internal.owner === "gatsby-source-prismic" && hasOwnProperty(node, "prismicId") && typeof node.prismicId === "string" && !documentIDsToDelete.includes(node.prismicId);
+   });
 diff --git a/dist/lib/resolveGatsbyImageData.server.cjs b/dist/lib/resolveGatsbyImageData.server.cjs
 index d3ac4300f87c460e7671b11e94b97365ea896afb..a6032495a7f3444f571b8d2ddd9bfd539fe6dda6 100644
 --- a/dist/lib/resolveGatsbyImageData.server.cjs
