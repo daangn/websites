@@ -2,6 +2,8 @@
 
 import { decode } from 'html-entities';
 
+import { sanitizeGreenhouseHTML } from './greenhouseHtml.mjs';
+
 /**
  * @typedef {{
  *   level: `H${1 | 2 | 3 | 4 | 5 | 6}`;
@@ -17,11 +19,12 @@ import { decode } from 'html-entities';
 
 /**
  * @param {string} contentHtml
+ * @param {string} where
  * @return {Result}
  */
-export function parseContent(contentHtml) {
+export function parseContent(contentHtml, where) {
   const splitter = /<(h[1-6])>(.*)<\/\1>/;
-  const parts = decode(contentHtml)
+  const parts = sanitizeGreenhouseHTML(decode(contentHtml), where)
     .replace(/<div.*>[\s\S]*?<\/div>/g, '')
     .split(splitter);
 

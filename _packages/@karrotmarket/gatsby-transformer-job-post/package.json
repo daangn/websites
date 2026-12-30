@@ -10,13 +10,15 @@
     "gatsby": "^5.3.0"
   },
   "dependencies": {
-    "html-entities": "^2.3.3"
+    "html-entities": "^2.3.3",
+    "sanitize-html": "^2.19.0"
   },
   "devDependencies": {
     "@karrotmarket/gatsby-source-greenhouse-jobboard": "^0.10.1",
     "@types/common-tags": "^1.8.4",
     "@types/jest": "^29.5.12",
     "@types/node": "^20.11.28",
+    "@types/sanitize-html": "^2.16.2",
     "cjk-slug": "^0.3.1",
     "common-tags": "^1.8.2",
     "gatsby": "^5.13.5",

@@ -3109,11 +3109,13 @@ __metadata:
     "@types/common-tags": "npm:^1.8.4"
     "@types/jest": "npm:^29.5.12"
     "@types/node": "npm:^20.11.28"
+    "@types/sanitize-html": "npm:^2.16.2"
     cjk-slug: "npm:^0.3.1"
     common-tags: "npm:^1.8.2"
     gatsby: "npm:^5.13.5"
     html-entities: "npm:^2.3.3"
     jest: "npm:^29.5.0"
+    sanitize-html: "npm:^2.19.0"
     typescript: "npm:^5.9.3"
   peerDependencies:
     "@karrotmarket/gatsby-source-greenhouse-jobboard": ^0.3.0 || ^0.4.0 || ^0.5.0 || ^0.6.0 || ^0.7.0 || ^0.8.0 || ^0.9.0
