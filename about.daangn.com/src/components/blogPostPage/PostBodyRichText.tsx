@@ -23,16 +23,7 @@ const PostBodyRichText: React.FC<PostBodyRichTextProps> = ({ slice }) => {
         components={{
           heading2: ({ children, key }) => <Heading2 key={key}>{children}</Heading2>,
           heading3: ({ children, key }) => <Heading3 key={key}>{children}</Heading3>,
-          paragraph: ({ children, key, node }) => {
-            return node.text.includes('<span') || node.text.includes('<font') ? (
-              <Description
-                dangerouslySetInnerHTML={{ __html: replaceImageHost(node.text || '') }}
-                key={key}
-              />
-            ) : (
-              <Description key={key}>{children}</Description>
-            );
-          },
+          paragraph: ({ children, key }) => <Description key={key}>{children}</Description>,
           preformatted: ({ node, key }) => {
             return (
               <div className="Code">
