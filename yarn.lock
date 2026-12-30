@@ -2975,7 +2975,6 @@ __metadata:
     gatsby-plugin-image: "npm:^3.13.1"
     gatsby-plugin-prismic-previews: "npm:^6.0.1"
     gatsby-source-prismic: "patch:gatsby-source-prismic@npm%3A6.0.1#~/.yarn/patches/gatsby-source-prismic-npm-6.0.1-def93125b2.patch"
-    node-html-parser: "npm:^9.0.22"
     prismic-reactjs: "npm:^1.3.4"
     react: "npm:^18.2.0"
     react-dom: "npm:^18.2.0"
@@ -6378,13 +6377,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"boolbase@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "boolbase@npm:2.0.0"
-  checksum: 10c0/08b2e79d3368fc7592cf3edb0a070a7288ece00ee2c5378f63c11dbf98c3a35386b65c368bd584a9e689c450070d2dae154df7ac42e9e8f64c6853507abcb8c4
-  languageName: node
-  linkType: hard
-
 "boxen@npm:^5.1.2":
   version: 5.1.2
   resolution: "boxen@npm:5.1.2"
@@ -7563,19 +7555,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"css-select@npm:^7.0.0":
-  version: 7.0.0
-  resolution: "css-select@npm:7.0.0"
-  dependencies:
-    boolbase: "npm:^2.0.0"
-    css-what: "npm:^8.0.0"
-    domhandler: "npm:^6.0.1"
-    domutils: "npm:^4.0.2"
-    nth-check: "npm:^3.0.1"
-  checksum: 10c0/cf485fc635d05d1a5443984cc1c1ff079ba221fe53a7bdd7aca31813d4d5c818ce441e2fbb0043f36d7caa94eb409c22c9defd5900502a985698ede2e4e9dfa4
-  languageName: node
-  linkType: hard
-
 "css-tree@npm:^1.1.2, css-tree@npm:^1.1.3":
   version: 1.1.3
   resolution: "css-tree@npm:1.1.3"
@@ -7610,13 +7589,6 @@ __metadata:
   version: 6.1.0
   resolution: "css-what@npm:6.1.0"
   checksum: 10c0/a09f5a6b14ba8dcf57ae9a59474722e80f20406c53a61e9aedb0eedc693b135113ffe2983f4efc4b5065ae639442e9ae88df24941ef159c218b231011d733746
-  languageName: node
-  linkType: hard
-
-"css-what@npm:^8.0.0":
-  version: 8.1.0
-  resolution: "css-what@npm:8.1.0"
-  checksum: 10c0/f80793a21b45e94df6f917b94d952d937b7a3d5ae1eabdf9d1bfaa3b0b41e3d0e4c1c2fd21e367bf96b955d5411eba6169c36cf12f63032b9b112e51f27cf20b
   languageName: node
   linkType: hard
 
@@ -8208,7 +8180,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"domhandler@npm:^6.0.0, domhandler@npm:^6.0.1":
+"domhandler@npm:^6.0.0":
   version: 6.0.1
   resolution: "domhandler@npm:6.0.1"
   dependencies:
@@ -14423,16 +14395,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"node-html-parser@npm:^9.0.22":
-  version: 9.0.23
-  resolution: "node-html-parser@npm:9.0.23"
-  dependencies:
-    css-select: "npm:^7.0.0"
-    entities: "npm:^8.0.0"
-  checksum: 10c0/0b1ba5d6e114c9ce2f4dd0f80a3fed94df1523a97251580b0e321e6e4ccc4e53f4d51955d92034fc5bfe02207800a0726b0b68aa22b022f2e9fc096d1c81c930
-  languageName: node
-  linkType: hard
-
 "node-int64@npm:^0.4.0":
   version: 0.4.0
   resolution: "node-int64@npm:0.4.0"
@@ -14557,15 +14519,6 @@ __metadata:
   dependencies:
     boolbase: "npm:^1.0.0"
   checksum: 10c0/5fee7ff309727763689cfad844d979aedd2204a817fbaaf0e1603794a7c20db28548d7b024692f953557df6ce4a0ee4ae46cd8ebd9b36cfb300b9226b567c479
-  languageName: node
-  linkType: hard
-
-"nth-check@npm:^3.0.1":
-  version: 3.0.1
-  resolution: "nth-check@npm:3.0.1"
-  dependencies:
-    boolbase: "npm:^2.0.0"
-  checksum: 10c0/392479224b596b8fb1a2f6378d2a3401aa26577c3f7619b07409fc7d95dbfbe224458920a4ab5ce75c43b468fc7e0f60424fda950aec8159353687eb5c508f9a
   languageName: node
   linkType: hard
 

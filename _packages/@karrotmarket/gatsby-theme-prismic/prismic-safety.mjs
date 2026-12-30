@@ -1,12 +1,10 @@
 // @ts-check
 
 import { asHTML } from '@prismicio/helpers';
-import { NodeType, parse } from 'node-html-parser';
 import sanitizeHtml from 'sanitize-html';
 
 const TEXT_ATTRIBUTES = ['dir'];
 
-// karrot: is the app deep link scheme some documents in the shared Prismic repo link to.
 const ALLOWED_SCHEMES = ['http', 'https', 'mailto', 'tel', 'karrot'];
 
 /** @type {sanitizeHtml.IOptions} */
@@ -64,23 +62,14 @@ const SANITIZE_OPTIONS = {
 
 const ALLOWED_LINK_PROTOCOLS = new Set(ALLOWED_SCHEMES.map((scheme) => `${scheme}:`));
 
-/**
- * @param {import('node-html-parser').Node} node
- * @returns {string}
- */
-function canonicalDOM(node) {
-  if (node.nodeType === NodeType.TEXT_NODE) return JSON.stringify(node.text);
-
-  const element = /** @type {import('node-html-parser').HTMLElement} */ (node);
-  const attributes = Object.entries(element.attributes ?? {})
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([name, value]) => `${name}=${JSON.stringify(value)}`)
-    .join(' ');
-
-  return `<${element.rawTagName ?? ''} ${attributes}>${element.childNodes
-    .map(canonicalDOM)
-    .join('')}</>`;
-}
+// Same parser and serializer with nothing removed, so the output compares byte for byte with the sanitized one.
+/** @type {sanitizeHtml.IOptions} */
+const KEEP_EVERYTHING = {
+  allowedTags: false,
+  allowedAttributes: false,
+  allowVulnerableTags: true,
+  allowedSchemesAppliedToAttributes: [],
+};
 
 /**
  * @param {unknown} value
@@ -114,7 +103,7 @@ function isAllowedLink(url) {
 function findUnsafeContent(value, path) {
   if (isRichTextField(value)) {
     const html = asHTML(value);
-    return canonicalDOM(parse(html)) === canonicalDOM(parse(sanitizeHtml(html, SANITIZE_OPTIONS)))
+    return sanitizeHtml(html, KEEP_EVERYTHING) === sanitizeHtml(html, SANITIZE_OPTIONS)
       ? []
       : [`"${path}" 필드에 허용하지 않은 embed나 링크가 들어있어요.`];
   }
