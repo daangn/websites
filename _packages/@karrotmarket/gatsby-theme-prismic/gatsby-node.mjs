@@ -5,6 +5,18 @@
  */
 
 import { getCdnImage, replaceImageHost } from './image-utils.mjs';
+import { assertSafePrismicDocument } from './prismic-safety.mjs';
+
+/**
+ * @type {GatsbyNode['onPostBootstrap']}
+ */
+export const onPostBootstrap = ({ getNodes }) => {
+  for (const node of getNodes()) {
+    if (node.internal.owner !== 'gatsby-source-prismic' || !node.raw) continue;
+
+    assertSafePrismicDocument(/** @type {import('@prismicio/types').PrismicDocument} */ (node.raw));
+  }
+};
 
 /**
  * @type {GatsbyNode['createResolvers']}

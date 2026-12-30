@@ -150,7 +150,10 @@ export const createSchemaCustomization = (ctx, options) => {
           description: 'Parsed content',
           /** @param {GreenhouseJobBoardJobNode} source */
           resolve(source) {
-            const { content } = greenhouseJobBlockParser.parseContent(source.content);
+            const { content } = greenhouseJobBlockParser.parseContent(
+              source.content,
+              `Greenhouse ${source.boardToken} 공고(jobId: ${source.ghId}) 본문`,
+            );
             return content;
           },
         },

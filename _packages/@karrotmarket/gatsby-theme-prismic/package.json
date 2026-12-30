@@ -24,12 +24,14 @@
     "gatsby-plugin-image": "^3.13.1",
     "gatsby-plugin-prismic-previews": "^6.0.1",
     "gatsby-source-prismic": "patch:gatsby-source-prismic@npm%3A6.0.1#~/.yarn/patches/gatsby-source-prismic-npm-6.0.1-def93125b2.patch",
-    "prismic-reactjs": "^1.3.4"
+    "prismic-reactjs": "^1.3.4",
+    "sanitize-html": "^2.19.0"
   },
   "devDependencies": {
     "@types/node": "^20.11.28",
     "@types/react": "^18.2.66",
     "@types/react-dom": "^18.2.22",
+    "@types/sanitize-html": "^2.16.2",
     "gatsby": "^5.13.5",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
